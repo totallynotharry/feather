@@ -510,8 +510,8 @@ public:
         consensus.nSubsidyHalvingInterval = 150;
         consensus.powLimit = uint256S("7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
         consensus.kawpowLimit = uint256S("7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
-        consensus.nPowTargetTimespan = 2016 * 60; // 1.4 days
-        consensus.nPowTargetSpacing = 1 * 60;
+        consensus.nPowTargetTimespan = 2016 * 30;
+        consensus.nPowTargetSpacing = 30;
         consensus.fPowAllowMinDifficultyBlocks = true;
         consensus.fPowNoRetargeting = true;
         consensus.nRuleChangeActivationThreshold = 108; // 75% for testchains
@@ -553,11 +553,11 @@ public:
         // By default assume that the signatures in ancestors of this block are valid.
         consensus.defaultAssumeValid = uint256S("0x00");
 
-        pchMessageStart[0] = 0x43; // C
-        pchMessageStart[1] = 0x52; // R
-        pchMessageStart[2] = 0x4F; // O
-        pchMessageStart[3] = 0x57; // W
-        nDefaultPort = 18444;
+        pchMessageStart[0] = 0x46; // F
+        pchMessageStart[1] = 0x54; // T
+        pchMessageStart[2] = 0x48; // H
+        pchMessageStart[3] = 0xd7;
+        nDefaultPort = 29444;
         nPruneAfterHeight = 1000;
 
 // This is used inorder to mine the genesis block. Once found, we can use the nonce and block hash found to create a valid genesis block
@@ -621,11 +621,15 @@ public:
 //        /////////////////////////////////////////////////////////////////
 
 
-        genesis = CreateGenesisBlock(1524179366, 1, 0x207fffff, 4, 5000 * COIN);
-        consensus.hashGenesisBlock = genesis.GetX16RHash();
-
-        assert(consensus.hashGenesisBlock == uint256S("0x0b2c703dc93bb63a36c4e33b85be4855ddbca2ac951a7a0a29b8de0408200a3c "));
-        assert(genesis.hashMerkleRoot == uint256S("0x28ff00a867739a352523808d301f504bc4547699398d70faf2266a8bae5f3516"));
+        // Deterministic, low-difficulty development genesis; never use for a public launch.
+        const char* featherTimestamp = "Feather development network - 01 December 2026";
+        const CScript featherGenesisScript = CScript() << OP_RETURN;
+        const arith_uint256 genesisTarget = arith_uint256().SetCompact(0x207fffff);
+        uint32_t nonce = 0;
+        do {
+            genesis = CreateGenesisBlock(featherTimestamp, featherGenesisScript, 1524179366, nonce++, 0x207fffff, 4, 0);
+            consensus.hashGenesisBlock = genesis.GetX16RHash();
+        } while (UintToArith256(consensus.hashGenesisBlock) > genesisTarget);
 
         vFixedSeeds.clear(); //!< Regtest mode doesn't have any fixed seeds.
         vSeeds.clear();      //!< Regtest mode doesn't have any DNS seeds.
