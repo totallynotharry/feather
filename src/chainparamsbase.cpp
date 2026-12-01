@@ -58,8 +58,8 @@ class CBaseRegTestParams : public CBaseChainParams
 public:
     CBaseRegTestParams()
     {
-        nRPCPort = 18443;
-        strDataDir = "regtest";
+        nRPCPort = 29443;
+        strDataDir = "feather-regtest";
     }
 };
 
@@ -99,5 +99,5 @@ std::string ChainNameFromCommandLine()
         return CBaseChainParams::REGTEST;
     if (fTestNet)
         return CBaseChainParams::TESTNET;
-    return CBaseChainParams::MAIN;
+    return CBaseChainParams::REGTEST;
 }
