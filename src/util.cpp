@@ -88,8 +88,8 @@
 // Application startup time (used for uptime calculation)
 const int64_t nStartupTime = GetTime();
 
-const char *const RAVEN_CONF_FILENAME = "raven.conf";
-const char *const RAVEN_PID_FILENAME = "ravend.pid";
+const char *const RAVEN_CONF_FILENAME = "feather.conf";
+const char *const RAVEN_PID_FILENAME = "featherd.pid";
 
 ArgsManager gArgs;
 bool fPrintToConsole = false;
@@ -555,7 +555,7 @@ fs::path GetDefaultDataDir()
     // Unix: ~/.raven
 #ifdef WIN32
     // Windows
-    return GetSpecialFolderPath(CSIDL_APPDATA) / "Raven";
+    return GetSpecialFolderPath(CSIDL_APPDATA) / "FeatherDev";
 #else
     fs::path pathRet;
     char *pszHome = getenv("HOME");
@@ -565,10 +565,10 @@ fs::path GetDefaultDataDir()
         pathRet = fs::path(pszHome);
 #ifdef MAC_OSX
     // Mac
-    return pathRet / "Library/Application Support/Raven";
+    return pathRet / "Library/Application Support/FeatherDev";
 #else
     // Unix
-    return pathRet / ".raven";
+    return pathRet / ".feather-dev";
 #endif
 #endif
 }
