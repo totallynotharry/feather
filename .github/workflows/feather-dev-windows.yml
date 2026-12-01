@@ -33,18 +33,18 @@ jobs:
           CONFIG_SITE="$PWD/depends/x86_64-w64-mingw32/share/config.site" ./configure --prefix=/ --disable-ccache --disable-maintainer-mode --disable-dependency-tracking --enable-reduce-exports --disable-bench --disable-tests --disable-gui-tests --enable-shared=no
       - name: Compile Windows binaries
         run: make -j2
-      - name: Collect Windows executables
+      - name: Package Feather Windows executables
         run: |
-          mkdir -p baseline
-          find src -type f \( -name 'ravend.exe' -o -name 'raven-cli.exe' -o -name 'raven-qt.exe' \) -exec cp {} baseline/ \;
-          test -f baseline/ravend.exe
-          test -f baseline/raven-cli.exe
-          test -f baseline/raven-qt.exe
-          cp COPYING baseline/
-          (cd baseline && sha256sum *.exe > SHA256SUMS)
-      - name: Upload baseline artifacts
+          mkdir -p package
+          install -m 755 src/ravend.exe package/featherd.exe
+          install -m 755 src/raven-cli.exe package/feather-cli.exe
+          install -m 755 src/qt/raven-qt.exe package/feather-qt.exe
+          cp COPYING package/
+          printf '%s\n' 'Feather experimental development build (no monetary value).' 'Open feather-qt.exe for the wallet. Existing data directory defaults are unchanged.' 'Use featherd.exe for the node and feather-cli.exe for RPC.' 'Executable names are packaging aliases; internal identifiers are retained for compatibility.' > package/README.txt
+          (cd package && sha256sum *.exe > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Upload Feather artifacts
         uses: actions/upload-artifact@v4
         with:
           name: feather-dev-windows
-          path: baseline/
+          path: package/
           if-no-files-found: error
