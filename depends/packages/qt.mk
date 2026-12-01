@@ -222,6 +222,8 @@ endef
 define $(package)_preprocess_cmds
   sed -i '1i #include <limits>' qtbase/src/corelib/global/qendian.h && \
   grep -q '^#include <limits>' qtbase/src/corelib/global/qendian.h && \
+  sed -i '1i #include <limits>' qtbase/src/corelib/tools/qbytearraymatcher.h && \
+  grep -q '^#include <limits>' qtbase/src/corelib/tools/qbytearraymatcher.h && \
   patch -p1 -i $($(package)_patch_dir)/drop_lrelease_dependency.patch && \
   patch -p1 -i $($(package)_patch_dir)/dont_hardcode_pwd.patch && \
   patch -p1 -i $($(package)_patch_dir)/fix_qt_pkgconfig.patch && \
