@@ -220,6 +220,8 @@ endef
 # 8. Adjust a regex in toolchain.prf, to accommodate Guix's usage of
 # CROSS_LIBRARY_PATH. See #15277.
 define $(package)_preprocess_cmds
+  sed -i '/^#include "qglobal.h"/a #include <limits>' qtbase/src/corelib/global/qendian.h && \
+  grep -q '^#include <limits>' qtbase/src/corelib/global/qendian.h && \
   patch -p1 -i $($(package)_patch_dir)/drop_lrelease_dependency.patch && \
   patch -p1 -i $($(package)_patch_dir)/dont_hardcode_pwd.patch && \
   patch -p1 -i $($(package)_patch_dir)/fix_qt_pkgconfig.patch && \
