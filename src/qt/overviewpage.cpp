@@ -125,6 +125,7 @@ public:
         painter->drawText(addressRect, Qt::AlignRight|Qt::AlignVCenter, amountText);
 
         QString assetName = index.data(TransactionTableModel::AssetNameRole).toString();
+        if (assetName == "RVN") assetName = RavenUnits::name(RavenUnits::RVN);
 
         // Concatenate the strings if needed before painting
         #ifndef QTversionPreFiveEleven
@@ -680,23 +681,11 @@ void OverviewPage::showOutOfSyncWarning(bool fShow)
 
 void OverviewPage::showAssets()
 {
-    if (AreAssetsDeployed()) {
-        ui->assetFrame->show();
-        ui->assetBalanceLabel->show();
-        ui->labelAssetStatus->show();
-
-        // Disable the vertical space so that listAssets goes to the bottom of the screen
-        ui->assetVerticalSpaceWidget->hide();
-        ui->assetVerticalSpaceWidget2->hide();
-    } else {
-        ui->assetFrame->hide();
-        ui->assetBalanceLabel->hide();
-        ui->labelAssetStatus->hide();
-
-        // This keeps the RVN balance grid from expanding and looking terrible when asset balance is hidden
-        ui->assetVerticalSpaceWidget->show();
-        ui->assetVerticalSpaceWidget2->show();
-    }
+    ui->assetFrame->hide();
+    ui->assetBalanceLabel->hide();
+    ui->labelAssetStatus->hide();
+    ui->assetVerticalSpaceWidget->show();
+    ui->assetVerticalSpaceWidget2->show();
 }
 
 void OverviewPage::assetSearchChanged()
