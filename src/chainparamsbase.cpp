@@ -98,6 +98,6 @@ std::string ChainNameFromCommandLine()
     if (fRegTest)
         return CBaseChainParams::REGTEST;
     if (fTestNet)
-        return CBaseChainParams::TESTNET;
+        throw std::runtime_error("Feather development builds do not connect to Ravencoin testnet.");
     return CBaseChainParams::REGTEST;
 }
